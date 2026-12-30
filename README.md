@@ -58,7 +58,9 @@
 
 ## 安装
 
-在 Windows 10 或更新版本的 x64 电脑上双击 MSI。选择安装目录后点击「安装」。完成页可选择打开「小猫和鱼」，默认不勾选，也可稍后从开始菜单打开。要重新生成安装包，在 Windows PowerShell 中运行 `installer/build-msi.ps1`，产物位于 `target/installer`。
+[下载 Windows x64 MSI](https://github.com/Waitfish/catandfish/releases/latest/download/CatAndFish-windows-x64.msi) · [发布说明和 SHA-256 校验文件](https://github.com/Waitfish/catandfish/releases/latest)
+
+在 Windows 10 或更新版本的 x64 电脑上双击 MSI。选择安装目录后点击「安装」。完成页可选择打开「小猫和鱼」，默认不勾选，也可稍后从开始菜单打开。
 
 ## 启动
 
@@ -67,6 +69,8 @@
 ```powershell
 cargo run --locked
 ```
+
+在 Windows PowerShell 中运行 `./installer/build-msi.ps1` 可生成本地安装包，产物位于 `target/installer`。在 GitHub Actions 手动运行「Windows MSI」可生成测试安装包。推送与 `main` 上 `Cargo.toml` 版本一致的 `vX.Y.Z` 标签时，GitHub 会构建 MSI，验证静默安装和卸载，并将 MSI 和 SHA-256 校验文件发布到 Releases。 [Windows MSI 工作流](.github/workflows/release.yml)
 
 ## 设置
 
